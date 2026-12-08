@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SylaRadar - Academic Calendar Sync</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#55433d",
+            "surface-tint": "#ffb59a",
+            "on-background": "#e5e2e1",
+            "tertiary": "#b6d57d",
+            "surface-container-highest": "#353534",
+            "surface-dim": "#131313",
+            "primary-fixed-dim": "#ffb59a",
+            "surface-container-low": "#1c1b1b",
+            "on-tertiary": "#243600",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed": "#131f00",
+            "tertiary-fixed": "#ceee93",
+            "surface-container-high": "#2a2a2a",
+            "on-error": "#690005",
+            "secondary-fixed-dim": "#73db9a",
+            "outline": "#a38c84",
+            "primary": "#ffbaa1",
+            "surface-container-lowest": "#0e0e0e",
+            "on-surface": "#e5e2e1",
+            "tertiary-fixed-dim": "#b3d17a",
+            "on-secondary-fixed": "#00210f",
+            "tertiary-container": "#9bb965",
+            "primary-container": "#f9946e",
+            "on-primary": "#5b1b00",
+            "primary-fixed": "#ffdbcf",
+            "secondary-fixed": "#8ff8b4",
+            "inverse-on-surface": "#313030",
+            "on-primary-container": "#722c0e",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#380d00",
+            "on-secondary-container": "#e5ffe9",
+            "error-container": "#93000a",
+            "on-surface-variant": "#dbc1b9",
+            "inverse-surface": "#e5e2e1",
+            "on-secondary": "#00391d",
+            "on-primary-fixed-variant": "#793012",
+            "background": "#131313",
+            "surface-variant": "#353534",
+            "surface-container": "#201f1f",
+            "on-secondary-fixed-variant": "#00522d",
+            "secondary-container": "#00834b",
+            "inverse-primary": "#974727",
+            "on-tertiary-fixed-variant": "#364e03",
+            "secondary": "#73db9a",
+            "surface-bright": "#393939",
+            "surface": "#131313",
+            "on-tertiary-container": "#324900"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "metric-md": ["JetBrains Mono"],
+            "label-mono": ["JetBrains Mono"],
+            "metric-lg": ["JetBrains Mono"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "metric-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "metric-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @keyframes breathe {
+      0%, 100% {
+        box-shadow: 0 0 6px rgba(249, 148, 110, 0.45);
+        opacity: 0.9;
+      }
+      50% {
+        box-shadow: 0 0 14px rgba(249, 148, 110, 0.85);
+        opacity: 1;
+      }
+    }
+    .current-time-glow {
+      animation: breathe 2.6s ease-in-out infinite;
+    }
+    .event-block {
+      transition: opacity 220ms ease, transform 220ms ease, border-color 180ms ease;
+    }
+    .event-block.filtered-out {
+      opacity: 0.16;
+      transform: scale(0.98);
+      pointer-events: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-fixed min-h-screen">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-12 space-y-6">
+<!-- 1. TOP FLOATING PILL NAVIGATION -->
+<header class="sticky top-4 z-40">
+<nav class="bg-surface-container dark:bg-surface-container border border-outline-variant/20 dark:border-outline-variant/20 rounded-full flex justify-between items-center w-full max-w-7xl mx-auto px-5 py-2.5">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 shrink-0" href="#">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-primary">
+<i class="w-4 h-4 stroke-[1.75]" data-lucide="radar"></i>
+</div>
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface font-bold tracking-tight">SylaRadar</span>
+</a>
+<!-- Center Navigation Links -->
+<div class="hidden md:flex items-center gap-1 bg-surface-container-low p-1 rounded-full border border-outline-variant/20">
+<a class="px-4 py-1.5 rounded-full text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">Radar</a>
+<a class="px-4 py-1.5 rounded-full text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">Kanban</a>
+<a class="px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-container-highest text-primary dark:text-primary font-medium flex items-center gap-2 active:scale-95 transition-all duration-150" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Kalender</span>
+</a>
+<a class="px-4 py-1.5 rounded-full text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">Input</a>
+<a class="px-4 py-1.5 rounded-full text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">Laporan</a>
+</div>
+<!-- Right Search, Notifications & Profile -->
+<div class="flex items-center gap-2.5">
+<div class="hidden lg:flex items-center gap-2 bg-surface-container-high border border-outline-variant/20 rounded-full px-3.5 py-1.5 w-48 focus-within:border-primary-container/60 transition-colors">
+<i class="w-3.5 h-3.5 text-on-surface-variant stroke-[1.75]" data-lucide="search"></i>
+<input class="bg-transparent border-none p-0 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:ring-0 w-full" placeholder="Cari agenda..." type="text"/>
+</div>
+<button aria-label="notifications" class="relative w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant/20 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-outline-variant/40 active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]">notifications</span>
+<span class="absolute top-2 right-2.5 w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+</button>
+<div class="flex items-center gap-2.5 bg-surface-container-high border border-outline-variant/20 rounded-full pl-1.5 pr-3.5 py-1">
+<img class="w-7 h-7 rounded-full object-cover border border-outline-variant/30" data-alt="A clean, minimalist studio portrait of an Indonesian male university student in his early twenties wearing a dark matte crewneck sweater, soft warm rim lighting against a deep charcoal-black background, calm focused expression, modern dark-mode UI avatar aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD44fgi7xHQLSqlhEXoFpjqQXLanYvYu4WpXBqNsQf38Z-fkulged8b8HFt7v_ByPHGOlruJi5fpRu99l9_rNVZT4B7nHjPJ7XDqSyR_MJsxILWSLIDtnkhmybPsa-osTNCtyxcMsCCvS4YgWK6aYj8FJCs40UiCDSXtrKmQrJo2xb2MqNzCbvTLwAF9C4yTBTX5JM6RgSWm3hb7UOM1SRjo8DmD8dKOVsekLsKr0E"/>
+<span class="hidden xl:inline text-body-sm font-body-sm text-on-surface font-medium whitespace-nowrap">Raditya Arva • Informatika Sem 3</span>
+</div>
+</div>
+</nav>
+</header>
+<!-- HERO HEADER & KPI STRIP -->
+<section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pt-2">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-outline-variant/20 text-label-mono font-label-mono text-on-surface-variant mb-3">
+<i class="w-3.5 h-3.5 text-primary stroke-[1.75]" data-lucide="calendar-sync"></i>
+<span>TWO-WAY SYNC • SEMESTER GANJIL 2026</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          Academic<br/>Calendar Sync
+        </h1>
+</div>
+<!-- Right KPI Strip (3 compact cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full lg:w-auto">
+<!-- KPI 1 -->
+<div class="bg-surface-container border border-outline-variant/20 rounded-3xl px-5 py-4 flex flex-col justify-between min-w-[205px]">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Sinkronisasi</span>
+<div class="flex items-center gap-2 mt-2">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+</span>
+<span class="text-label-md font-label-md text-secondary font-medium">Google Calendar Aktif</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container border border-outline-variant/20 rounded-3xl px-5 py-4 flex flex-col justify-between min-w-[190px]">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Slot Kosong Minggu Ini</span>
+<div class="flex items-baseline gap-1.5 mt-1.5">
+<span class="font-metric-md text-metric-md text-on-surface tabular-nums">11,5 Jam</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container border border-outline-variant/20 rounded-3xl px-5 py-4 flex flex-col justify-between min-w-[190px]">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Bentrok Terdeteksi</span>
+<div class="flex items-center justify-between gap-2 mt-1.5">
+<span class="font-metric-md text-metric-md text-on-surface tabular-nums">0</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary text-label-mono font-label-mono">
+<i class="w-3 h-3 stroke-[1.75]" data-lucide="shield-check"></i>
+              Conflict Guard
+            </span>
+</div>
+</div>
+</div>
+</section>
+<!-- FULL-WIDTH CONTROL STRIP -->
+<section class="bg-surface-container-low border border-outline-variant/20 rounded-full px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+<!-- Left: View Switcher & Date Navigator -->
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex items-center bg-surface-container-high p-1 rounded-full border border-outline-variant/20">
+<button class="view-btn px-3.5 py-1 rounded-full text-label-md font-label-md bg-surface-container-highest text-on-surface flex items-center gap-1.5 transition-all" data-view="mingguan" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Mingguan</span>
+</button>
+<button class="view-btn px-3.5 py-1 rounded-full text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-all" data-view="bulanan" type="button">Bulanan</button>
+<button class="view-btn px-3.5 py-1 rounded-full text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-all" data-view="agenda" type="button">Agenda Harian</button>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-high border border-outline-variant/20 rounded-full px-3 py-1.5">
+<button aria-label="Minggu Sebelumnya" class="text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<i class="w-4 h-4 stroke-[1.75]" data-lucide="chevron-left"></i>
+</button>
+<span class="text-label-mono font-label-mono text-on-surface tabular-nums px-1">7 – 13 Desember 2026</span>
+<button aria-label="Minggu Berikutnya" class="text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<i class="w-4 h-4 stroke-[1.75]" data-lucide="chevron-right"></i>
+</button>
+</div>
+</div>
+<!-- Center: Layer Filter Pills -->
+<div class="flex items-center bg-surface-container-high p-1 rounded-full border border-outline-variant/20">
+<button class="filter-btn px-3.5 py-1 rounded-full text-label-md font-label-md bg-surface-container-highest text-on-surface flex items-center gap-1.5 transition-all" data-filter="all" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Semua Beban</span>
+</button>
+<button class="filter-btn px-3.5 py-1 rounded-full text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-all" data-filter="kuliah" type="button">Khusus Kuliah</button>
+<button class="filter-btn px-3.5 py-1 rounded-full text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-all" data-filter="organisasi" type="button">Khusus Organisasi</button>
+</div>
+<!-- Right: Secondary & Primary CTAs -->
+<div class="flex items-center gap-2.5 ml-auto">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant/20 text-label-md font-label-md text-on-surface hover:border-outline-variant/50 active:scale-95 transition-all" type="button">
+<i class="w-4 h-4 stroke-[1.75] text-on-surface-variant" data-lucide="download"></i>
+<span>Ekspor .ICS</span>
+</button>
+<button class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary-container text-on-primary-fixed text-label-md font-label-md font-semibold hover:brightness-105 active:scale-95 transition-all" id="sync-now-btn" type="button">
+<i class="w-4 h-4 stroke-[2]" data-lucide="refresh-cw"></i>
+<span>Sinkronkan Sekarang</span>
+</button>
+</div>
+</section>
+<!-- 2. MAIN 2-COLUMN ASYMMETRIC BENTO GRID (72% / 28%) -->
+<main class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_360px] gap-4 items-start">
+<!-- LEFT BENTO CARD (72%): Interactive Weekly Time-Blocking Grid -->
+<section class="bg-surface-container border border-outline-variant/20 rounded-3xl p-6 overflow-hidden">
+<!-- Card Header & Legend -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Time-Blocking Mingguan</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Grid 30-menit adaptif dengan proteksi bentrok otomatis</p>
+</div>
+<div class="flex flex-wrap items-center gap-3 text-body-sm font-body-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-surface-container-high border border-outline-variant/40"></span>
+              Kuliah
+            </span>
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container/25 border-l-2 border-primary-container"></span>
+              Cicilan Tugas
+            </span>
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary-container/30 border border-secondary/50"></span>
+              Organisasi
+            </span>
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-surface-container-highest border border-outline-variant/40"></span>
+              Google Cal
+            </span>
+</div>
+</div>
+<!-- Weekly Grid Container -->
+<div class="overflow-x-auto no-scrollbar">
+<div class="min-w-[780px]">
+<!-- Day Headers -->
+<div class="grid grid-cols-[64px_repeat(7,minmax(0,1fr))] border-b border-outline-variant/20 pb-3 mb-2">
+<div class="text-label-mono font-label-mono text-on-surface-variant/60 flex items-end">WIB</div>
+<div class="text-center">
+<div class="text-body-sm font-body-sm text-on-surface-variant">Senin</div>
+<div class="text-label-mono font-label-mono text-on-surface mt-0.5">07</div>
+</div>
+<div class="text-center">
+<div class="text-body-sm font-body-sm text-on-surface-variant">Selasa</div>
+<div class="text-label-mono font-label-mono text-on-surface mt-0.5">08</div>
+</div>
+<div class="text-center">
+<div class="text-body-sm font-body-sm text-primary font-medium">Rabu</div>
+<div class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-container text-on-primary-fixed text-label-mono font-label-mono font-semibold mt-0.5">09</div>
+</div>
+<div class="text-center">
+<div class="text-body-sm font-body-sm text-on-surface-variant">Kamis</div>
+<div class="text-label-mono font-label-mono text-on-surface mt-0.5">10</div>
+</div>
+<div class="text-center">
+<div class="text-body-sm font-body-sm text-on-surface-variant">Jumat</div>
+<div class="text-label-mono font-label-mono text-on-surface mt-0.5">11</div>
+</div>
+<div class="text-center">
+<div class="text-body-sm font-body-sm text-on-surface-variant">Sabtu</div>
+<div class="text-label-mono font-label-mono text-on-surface mt-0.5">12</div>
+</div>
+<div class="text-center">
+<div class="text-body-sm font-body-sm text-on-surface-variant">Minggu</div>
+<div class="text-label-mono font-label-mono text-on-surface mt-0.5">13</div>
+</div>
+</div>
+<!-- Time Grid Body (07:00 - 22:00 = 15 hours * 40px = 600px) -->
+<div class="relative grid grid-cols-[64px_repeat(7,minmax(0,1fr))] h-[600px]">
+<!-- Time Labels Column -->
+<div class="relative border-r border-outline-variant/15 text-label-mono font-label-mono text-on-surface-variant/70 tabular-nums">
+<div class="h-10 -mt-2">07:00</div>
+<div class="h-10">08:00</div>
+<div class="h-10">09:00</div>
+<div class="h-10">10:00</div>
+<div class="h-10">11:00</div>
+<div class="h-10">12:00</div>
+<div class="h-10">13:00</div>
+<div class="h-10">14:00</div>
+<div class="h-10">15:00</div>
+<div class="h-10">16:00</div>
+<div class="h-10">17:00</div>
+<div class="h-10">18:00</div>
+<div class="h-10">19:00</div>
+<div class="h-10">20:00</div>
+<div class="h-10">21:00</div>
+</div>
+<!-- 7 Day Columns Background Grid -->
+<div class="col-span-7 relative grid grid-cols-7">
+<!-- Horizontal Hour Lines -->
+<div class="absolute inset-0 pointer-events-none flex flex-col">
+<div class="h-10 border-b border-outline-variant/10"></div>
+<div class="h-10 border-b border-outline-variant/10"></div>
+<div class="h-10 border-b border-outline-variant/10"></div>
+<div class="h-10 border-b border-outline-variant/10"></div>
+<div class="h-10 border-b border-outline-variant/10"></div>
+<div class="h-10 border-b border-outline-variant/10"></div>
+<div class="h-10 border-b border-outline-variant/10"></div>
+<div class="h-10 border-b border-outline-variant/10"></div>
+<div class="h-10 border-b border-outline-variant/10"></div>
+<div class="h-10 border-b border-outline-variant/10"></div>
+<div class="h-10 border-b border-outline-variant/10"></div>
+<div class="h-10 border-b border-outline-variant/10"></div>
+<div class="h-10 border-b border-outline-variant/10"></div>
+<div class="h-10 border-b border-outline-variant/10"></div>
+<div class="h-10 border-b border-outline-variant/10"></div>
+</div>
+<!-- Vertical Day Dividers -->
+<div class="border-r border-outline-variant/10 h-full"></div>
+<div class="border-r border-outline-variant/10 h-full"></div>
+<div class="border-r border-outline-variant/10 h-full bg-surface-container-low/30"></div>
+<div class="border-r border-outline-variant/10 h-full"></div>
+<div class="border-r border-outline-variant/10 h-full"></div>
+<div class="border-r border-outline-variant/10 h-full"></div>
+<div class="h-full"></div>
+<!-- Current-Time Horizontal Indicator Line (14:20 -> (14.33 - 7) * 40 = 293px) -->
+<div class="absolute left-0 right-0 z-20 pointer-events-none flex items-center" style="top: 293px;">
+<div class="w-2.5 h-2.5 rounded-full bg-primary-container -ml-1.5 current-time-glow"></div>
+<div class="w-full h-[1.5px] bg-primary-container current-time-glow"></div>
+</div>
+<!-- EVENT 1: Senin 08:00-10:30 (top: 40px, height: 100px) -->
+<div class="event-block absolute z-10 rounded-xl bg-surface-container-high border border-outline-variant/30 p-2.5 flex flex-col justify-between overflow-hidden hover:border-outline-variant/60 cursor-pointer" data-category="kuliah" style="left: 0.4%; width: 13.5%; top: 40px; height: 100px;">
+<div>
+<span class="text-label-mono font-label-mono text-on-surface-variant block">08:00–10:30</span>
+<p class="text-body-sm font-body-sm text-on-surface font-medium leading-snug mt-1">Interaksi Manusia Komputer</p>
+</div>
+<span class="text-label-mono font-label-mono text-on-surface-variant/80">R.302</span>
+</div>
+<!-- EVENT 2: Selasa 13:00-15:30 (top: 240px, height: 100px) -->
+<div class="event-block absolute z-10 rounded-xl bg-surface-container-high border border-outline-variant/30 p-2.5 flex flex-col justify-between overflow-hidden hover:border-outline-variant/60 cursor-pointer" data-category="kuliah" style="left: 14.7%; width: 13.5%; top: 240px; height: 100px;">
+<div>
+<span class="text-label-mono font-label-mono text-on-surface-variant block">13:00–15:30</span>
+<p class="text-body-sm font-body-sm text-on-surface font-medium leading-snug mt-1">Sistem Operasi</p>
+</div>
+<span class="text-label-mono font-label-mono text-on-surface-variant/80">Lab OS-1</span>
+</div>
+<!-- EVENT 3: Rabu 16:00-18:00 Organisasi (top: 360px, height: 80px) -->
+<div class="event-block absolute z-10 rounded-xl bg-secondary-container/20 border border-secondary/40 p-2.5 flex flex-col justify-between overflow-hidden hover:border-secondary/70 cursor-pointer" data-category="organisasi" style="left: 29.0%; width: 13.5%; top: 360px; height: 80px;">
+<div>
+<span class="text-label-mono font-label-mono text-secondary block">16:00–18:00</span>
+<p class="text-body-sm font-body-sm text-on-surface font-medium leading-snug mt-1">Rapat Koordinasi HIMA</p>
+</div>
+</div>
+<!-- EVENT 4: Rabu 19:00-20:30 Cicilan Sub-Tugas (top: 480px, height: 60px) -->
+<div class="event-block absolute z-10 rounded-xl bg-primary-container/15 border-y border-r border-outline-variant/25 border-l-4 border-l-primary-container p-2 flex flex-col justify-center overflow-hidden hover:bg-primary-container/20 cursor-pointer" data-category="kuliah" style="left: 29.0%; width: 13.5%; top: 480px; height: 60px;">
+<span class="text-label-mono font-label-mono text-primary block">19:00–20:30</span>
+<p class="text-body-sm font-body-sm text-on-surface font-medium leading-tight mt-0.5">Cicilan Wireframe IMK (1,5j)</p>
+</div>
+<!-- EVENT 5: Kamis 23:59 Deadline Banner (bottom of Kamis column, top: 536px, height: 56px) -->
+<div class="event-block absolute z-10 rounded-xl bg-error-container/25 border border-primary-container/40 p-2 flex flex-col justify-between overflow-hidden hover:border-primary-container/80 cursor-pointer" data-category="kuliah" style="left: 43.3%; width: 13.5%; top: 536px; height: 56px;">
+<div class="flex items-center justify-between gap-1">
+<span class="px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-fixed text-[10px] font-label-mono font-semibold">23:59</span>
+<i class="w-3.5 h-3.5 text-primary stroke-[1.75]" data-lucide="alert-circle"></i>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface font-medium leading-tight truncate">Deadline Laporan OS</p>
+</div>
+<!-- EVENT 6: Jumat 15:00-16:00 Google Calendar External (top: 320px, height: 48px) -->
+<div class="event-block absolute z-10 rounded-xl bg-surface-container-highest/70 border border-outline-variant/30 p-2 flex flex-col justify-center overflow-hidden hover:border-outline-variant/60 cursor-pointer" data-category="all" style="left: 57.6%; width: 13.5%; top: 320px; height: 54px;">
+<div class="flex items-center justify-between gap-1">
+<span class="text-label-mono font-label-mono text-on-surface-variant">15:00–16:00</span>
+<i class="w-3 h-3 text-on-surface-variant stroke-[1.75]" data-lucide="calendar"></i>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface font-medium leading-tight truncate mt-0.5">Konsultasi Dosen Wali</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- RIGHT BENTO CARD (28%): Conflict Guard & Quick-Reschedule Inspector -->
+<aside class="bg-surface-container border border-outline-variant/20 rounded-3xl p-6 space-y-6">
+<!-- Top Section: Conflict Guard Status -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-2xl p-4">
+<div class="flex items-center justify-between gap-2 mb-2.5">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-tertiary/15 text-tertiary flex items-center justify-center">
+<i class="w-4 h-4 stroke-[1.75]" data-lucide="shield-check"></i>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Conflict Guard</h3>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary text-label-mono font-label-mono">Aktif</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+            SylaAI otomatis menghindari jam kuliah, rapat HIMA, dan agenda Google Calendar pribadimu.
+          </p>
+</div>
+<!-- Middle Section: Smart Free-Slot Suggestions -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Rekomendasi Slot Kosong</h3>
+<span class="text-label-mono font-label-mono text-on-surface-variant">3 Optimal</span>
+</div>
+<div class="space-y-2.5">
+<!-- Slot 1 -->
+<div class="bg-surface-container-high border border-outline-variant/20 rounded-2xl p-3.5 flex items-center justify-between gap-3 hover:border-outline-variant/40 transition-colors">
+<div>
+<div class="text-label-mono font-label-mono text-on-surface tabular-nums">Selasa 19:00–21:00</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Fokus tinggi • 2,0 Jam</div>
+</div>
+<button class="slot-add-btn px-3 py-1.5 rounded-full bg-surface-container-highest border border-outline-variant/30 text-body-sm font-body-sm text-primary hover:bg-primary-container hover:text-on-primary-fixed hover:border-primary-container active:scale-95 transition-all whitespace-nowrap" type="button">
+                + Blok Waktu Cicilan
+              </button>
+</div>
+<!-- Slot 2 -->
+<div class="bg-surface-container-high border border-outline-variant/20 rounded-2xl p-3.5 flex items-center justify-between gap-3 hover:border-outline-variant/40 transition-colors">
+<div>
+<div class="text-label-mono font-label-mono text-on-surface tabular-nums">Rabu 19:30–21:00</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Bebas bentrok • 1,5 Jam</div>
+</div>
+<button class="slot-add-btn px-3 py-1.5 rounded-full bg-surface-container-highest border border-outline-variant/30 text-body-sm font-body-sm text-primary hover:bg-primary-container hover:text-on-primary-fixed hover:border-primary-container active:scale-95 transition-all whitespace-nowrap" type="button">
+                + Blok Waktu Cicilan
+              </button>
+</div>
+<!-- Slot 3 -->
+<div class="bg-surface-container-high border border-outline-variant/20 rounded-2xl p-3.5 flex items-center justify-between gap-3 hover:border-outline-variant/40 transition-colors">
+<div>
+<div class="text-label-mono font-label-mono text-on-surface tabular-nums">Sabtu 13:00–16:00</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Deep work • 3,0 Jam</div>
+</div>
+<button class="slot-add-btn px-3 py-1.5 rounded-full bg-surface-container-highest border border-outline-variant/30 text-body-sm font-body-sm text-primary hover:bg-primary-container hover:text-on-primary-fixed hover:border-primary-container active:scale-95 transition-all whitespace-nowrap" type="button">
+                + Blok Waktu Cicilan
+              </button>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Quick-Reschedule Card -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-2xl p-4 space-y-3.5">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Quick-Reschedule</h3>
+<i class="w-4 h-4 text-primary stroke-[1.75]" data-lucide="calendar-clock"></i>
+</div>
+<div class="bg-surface-container-high border border-outline-variant/20 rounded-xl p-3">
+<div class="text-body-sm font-body-sm text-on-surface-variant">Cicilan Wireframe IMK</div>
+<div class="text-label-mono font-label-mono text-on-surface mt-1 tabular-nums" id="reschedule-date-label">Rabu, 09 Des • 19:00–20:30</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-surface-container-high border border-outline-variant/20 text-body-sm font-body-sm text-on-surface hover:border-outline-variant/50 active:scale-95 transition-all" id="shift-back-btn" type="button">
+<i class="w-3.5 h-3.5 stroke-[1.75]" data-lucide="arrow-left"></i>
+<span>Majukan</span>
+</button>
+<button class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-surface-container-high border border-outline-variant/20 text-body-sm font-body-sm text-on-surface hover:border-outline-variant/50 active:scale-95 transition-all" id="shift-forward-btn" type="button">
+<span>Mundurkan</span>
+<i class="w-3.5 h-3.5 stroke-[1.75]" data-lucide="arrow-right"></i>
+</button>
+</div>
+<!-- Toast Pill -->
+<div class="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/15 text-secondary text-body-sm font-body-sm transition-opacity duration-300" id="gcal-toast">
+<i class="w-3.5 h-3.5 stroke-[2]" data-lucide="check"></i>
+<span>Tersinkron ke Google Calendar</span>
+</div>
+</div>
+</aside>
+</main>
+</div>
+<script>
+    lucide.createIcons();
+
+    // Layer Filter Pills Interactivity
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const eventBlocks = document.querySelectorAll('.event-block');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-surface-container-highest', 'text-on-surface');
+          b.classList.add('text-on-surface-variant');
+          const dot = b.querySelector('span.rounded-full');
+          if (dot) dot.remove();
+        });
+
+        btn.classList.add('bg-surface-container-highest', 'text-on-surface');
+        btn.classList.remove('text-on-surface-variant');
+        const dot = document.createElement('span');
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-primary-container';
+        btn.prepend(dot);
+
+        eventBlocks.forEach((block) => {
+          const cat = block.getAttribute('data-category');
+          if (filter === 'all' || cat === filter || cat === 'all') {
+            block.classList.remove('filtered-out');
+          } else {
+            block.classList.add('filtered-out');
+          }
+        });
+      });
+    });
+
+    // Quick-Reschedule Toast & Date Shifter
+    const dateLabel = document.getElementById('reschedule-date-label');
+    const toast = document.getElementById('gcal-toast');
+    const shiftDates = [
+      'Selasa, 08 Des • 19:00–20:30',
+      'Rabu, 09 Des • 19:00–20:30',
+      'Kamis, 10 Des • 19:00–20:30'
+    ];
+    let currentIdx = 1;
+
+    function triggerToast() {
+      toast.style.opacity = '0.4';
+      setTimeout(() => {
+        toast.style.opacity = '1';
+      }, 160);
+    }
+
+    document.getElementById('shift-back-btn').addEventListener('click', () => {
+      currentIdx = Math.max(0, currentIdx - 1);
+      dateLabel.textContent = shiftDates[currentIdx];
+      triggerToast();
+    });
+
+    document.getElementById('shift-forward-btn').addEventListener('click', () => {
+      currentIdx = Math.min(shiftDates.length - 1, currentIdx + 1);
+      dateLabel.textContent = shiftDates[currentIdx];
+      triggerToast();
+    });
+
+    document.getElementById('sync-now-btn').addEventListener('click', () => {
+      triggerToast();
+    });
+  </script>
+</body></html>

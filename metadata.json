@@ -1,0 +1,6 @@
+{
+  "name": "SylaRadar",
+  "description": "Smart academic syllabus parser, workload radar, daily task breakdown, two-way calendar sync, and SylaAI academic agent.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

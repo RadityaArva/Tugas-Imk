@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SylaRadar — Academic Progress Report</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#00522d",
+            "on-error-container": "#ffdad6",
+            "on-primary": "#5b1b00",
+            "on-primary-fixed-variant": "#793012",
+            "on-surface-variant": "#dbc1b9",
+            "inverse-on-surface": "#313030",
+            "secondary-fixed": "#8ff8b4",
+            "surface-container-highest": "#353534",
+            "secondary-fixed-dim": "#73db9a",
+            "background": "#131313",
+            "surface-bright": "#393939",
+            "error": "#ffb4ab",
+            "inverse-surface": "#e5e2e1",
+            "surface-container": "#201f1f",
+            "outline": "#a38c84",
+            "inverse-primary": "#974727",
+            "surface": "#131313",
+            "surface-container-high": "#2a2a2a",
+            "primary-fixed-dim": "#ffb59a",
+            "on-tertiary-fixed-variant": "#364e03",
+            "on-secondary-container": "#e5ffe9",
+            "primary-container": "#f9946e",
+            "on-tertiary-container": "#324900",
+            "error-container": "#93000a",
+            "on-secondary": "#00391d",
+            "on-primary-fixed": "#380d00",
+            "on-tertiary-fixed": "#131f00",
+            "primary": "#ffbaa1",
+            "on-secondary-fixed": "#00210f",
+            "tertiary-fixed": "#ceee93",
+            "tertiary-fixed-dim": "#b3d17a",
+            "primary-fixed": "#ffdbcf",
+            "surface-dim": "#131313",
+            "secondary": "#73db9a",
+            "on-background": "#e5e2e1",
+            "surface-tint": "#ffb59a",
+            "surface-container-low": "#1c1b1b",
+            "on-primary-container": "#722c0e",
+            "on-error": "#690005",
+            "surface-variant": "#353534",
+            "tertiary-container": "#9bb965",
+            "secondary-container": "#00834b",
+            "tertiary": "#b6d57d",
+            "surface-container-lowest": "#0e0e0e",
+            "on-tertiary": "#243600",
+            "outline-variant": "#55433d",
+            "on-surface": "#e5e2e1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-mono": ["JetBrains Mono"],
+            "metric-md": ["JetBrains Mono"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "metric-lg": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "metric-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "metric-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes cellPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.65);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .heatmap-cell {
+      opacity: 0;
+      animation: cellPop 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+    }
+
+    .heatmap-cell:hover {
+      transform: scale(1.22);
+      z-index: 10;
+    }
+
+    .heatmap-cell.is-selected {
+      transform: scale(1.22);
+      z-index: 10;
+    }
+
+    .progress-fill {
+      width: 0%;
+      transition: width 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .inspector-fade {
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen selection:bg-primary-container selection:text-on-primary">
+<!-- Top Floating Pill Navigation Bar -->
+<header class="sticky top-4 z-40 px-4 md:px-6">
+<nav class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-3 bg-surface-container dark:bg-surface-container border border-outline-variant/20 dark:border-outline-variant/20 rounded-full">
+<!-- Left: Brand Wordmark -->
+<a class="flex items-center gap-2.5 shrink-0" href="#">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface tracking-tight">SylaRadar</span>
+</a>
+<!-- Center: Pill Navigation Links -->
+<div class="hidden md:flex items-center gap-1 bg-surface-container-low p-1 rounded-full border border-outline-variant/20">
+<a class="px-4 py-1.5 rounded-full text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150 active:scale-95" href="#">Radar</a>
+<a class="px-4 py-1.5 rounded-full text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150 active:scale-95" href="#">Kanban</a>
+<a class="px-4 py-1.5 rounded-full text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150 active:scale-95" href="#">Kalender</a>
+<a class="px-4 py-1.5 rounded-full text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150 active:scale-95" href="#">Input</a>
+<a class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-highest text-label-md font-label-md text-primary dark:text-primary font-medium transition-all duration-150 active:scale-95" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Laporan</span>
+</a>
+</div>
+<!-- Right: Search, Notifications, Profile Pill -->
+<div class="flex items-center gap-2.5">
+<button aria-label="Cari" class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant/20 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors duration-150 active:scale-95" type="button">
+<i class="w-4 h-4" data-lucide="search"></i>
+</button>
+<button aria-label="Notifikasi" class="relative w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant/20 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors duration-150 active:scale-95" type="button">
+<i class="w-4 h-4" data-lucide="bell"></i>
+<span class="absolute top-2 right-2.5 w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+</button>
+<div class="hidden sm:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1 rounded-full bg-surface-container-high border border-outline-variant/20">
+<div class="w-7 h-7 rounded-full bg-primary-container/20 text-primary flex items-center justify-center font-label-mono text-label-mono">RA</div>
+<span class="text-label-md font-label-md text-on-surface">Raditya Arva • Informatika Sem 3</span>
+</div>
+</div>
+</nav>
+<!-- Mobile Scrollable Pill Nav -->
+<div class="flex md:hidden items-center gap-1.5 overflow-x-auto mt-2.5 pb-1 no-scrollbar">
+<a class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant/20 text-label-md font-label-md text-on-surface-variant shrink-0" href="#">Radar</a>
+<a class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant/20 text-label-md font-label-md text-on-surface-variant shrink-0" href="#">Kanban</a>
+<a class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant/20 text-label-md font-label-md text-on-surface-variant shrink-0" href="#">Kalender</a>
+<a class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant/20 text-label-md font-label-md text-on-surface-variant shrink-0" href="#">Input</a>
+<a class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-highest border border-outline-variant/20 text-label-md font-label-md text-primary font-medium shrink-0" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Laporan</span>
+</a>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-7xl mx-auto px-4 md:px-6 pt-8 pb-12 space-y-5">
+<!-- 1. Hero Header Row -->
+<section class="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
+<div>
+<p class="text-label-mono font-label-mono text-on-surface-variant uppercase tracking-wider mb-1.5">Semester Ganjil 2026 • Ringkasan Performa</p>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-tight">
+          Academic<br/>Progress Report
+        </h1>
+</div>
+<!-- 3 Compact KPI Blocks -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full xl:w-auto">
+<!-- KPI 1 -->
+<div class="flex items-center gap-3.5 bg-surface-container border border-outline-variant/20 rounded-3xl p-4 min-w-[230px]">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant/20 flex items-center justify-center text-tertiary shrink-0">
+<i class="w-5 h-5" data-lucide="gauge"></i>
+</div>
+<div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Utilisasi Kapasitas Minggu Ini</p>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="font-metric-md text-metric-md text-on-surface tabular-nums">88%</span>
+<span class="font-label-mono text-label-mono text-tertiary tabular-nums">18,5 / 21,0 Jam</span>
+</div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="flex items-center gap-3.5 bg-surface-container border border-outline-variant/20 rounded-3xl p-4 min-w-[230px]">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant/20 flex items-center justify-center text-secondary shrink-0">
+<i class="w-5 h-5" data-lucide="trending-up"></i>
+</div>
+<div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Rasio Cicilan vs. Mepet H-1</p>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="font-metric-md text-metric-md text-on-surface tabular-nums">78% Dicicil</span>
+<span class="font-label-mono text-label-mono text-secondary tabular-nums">+24% ↗</span>
+</div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="flex items-center gap-3.5 bg-surface-container border border-outline-variant/20 rounded-3xl p-4 min-w-[230px]">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant/20 flex items-center justify-center text-primary-container shrink-0">
+<i class="w-5 h-5" data-lucide="shield-check"></i>
+</div>
+<div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Pekan Neraka Dinetralkan</p>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="font-metric-md text-metric-md text-on-surface tabular-nums">3 Pekan</span>
+<span class="font-label-mono text-label-mono text-primary-container tabular-nums">M3, 5, 6 ↗</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Top Full-Width Bento: 16-Week Consistency Streak & Day Inspector -->
+<section class="bg-surface-container border border-outline-variant/20 rounded-3xl p-6">
+<div class="grid grid-cols-1 lg:grid-cols-10 gap-6 items-stretch">
+<!-- Left 70% (7 cols): Consistency Matrix -->
+<div class="lg:col-span-7 flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Konsistensi Belajar Harian (Semester Ganjil 2026)</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Klik atau arahkan kursor ke kotak tanggal untuk melihat rincian sesi fokus.</p>
+</div>
+<!-- Legend -->
+<div class="flex items-center gap-2 text-label-mono font-label-mono text-on-surface-variant shrink-0">
+<span>0 jam</span>
+<span class="w-3.5 h-3.5 rounded bg-surface-container-high border border-outline-variant/20" title="0 jam"></span>
+<span class="w-3.5 h-3.5 rounded bg-on-primary-fixed" title="&lt;1 jam"></span>
+<span class="w-3.5 h-3.5 rounded bg-on-primary-fixed-variant" title="1-2 jam"></span>
+<span class="w-3.5 h-3.5 rounded bg-inverse-primary" title="3-4 jam"></span>
+<span class="w-3.5 h-3.5 rounded bg-primary-container" title="&gt;4 jam"></span>
+<span>&gt;4j</span>
+</div>
+</div>
+<!-- 7x16 Heatmap Matrix -->
+<div class="overflow-x-auto pb-2">
+<div class="min-w-[540px]">
+<!-- Week Column Headers -->
+<div class="grid grid-cols-[36px_repeat(16,minmax(0,1fr))] gap-1.5 mb-2 text-label-mono font-label-mono text-on-surface-variant text-center">
+<span></span>
+<span>M1</span><span>M2</span><span>M3</span><span>M4</span>
+<span>M5</span><span>M6</span><span>M7</span><span>M8</span>
+<span>M9</span><span>M10</span><span>M11</span><span>M12</span>
+<span>M13</span><span>M14</span><span>M15</span><span>M16</span>
+</div>
+<!-- Heatmap Rows Container (Populated by JS) -->
+<div class="space-y-1.5" id="heatmap-grid"></div>
+</div>
+</div>
+</div>
+<!-- Right 30% (3 cols): Interactive Day Inspector & Rest Freeze -->
+<div class="lg:col-span-3 bg-surface-container-low border border-outline-variant/20 rounded-2xl p-5 flex flex-col justify-between gap-4">
+<div class="space-y-3">
+<!-- Streak & Rest Freeze Badges -->
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/15 text-primary-container font-label-mono text-label-mono">
+<i class="w-3.5 h-3.5" data-lucide="flame"></i>
+                14 Hari Streak Aktif
+              </span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-high border border-outline-variant/20 text-body-sm font-body-sm text-on-surface-variant">
+<i class="w-4 h-4 text-secondary shrink-0" data-lucide="snowflake"></i>
+<span>2 / 2 Jatah Libur Minggu Ini Tersedia</span>
+</div>
+</div>
+<!-- Selected Day Detail -->
+<div class="inspector-fade border-t border-outline-variant/20 pt-4 space-y-3" id="day-inspector">
+<div>
+<p class="text-label-md font-label-md text-on-surface" id="inspector-date">Kamis, 4 Desember 2026</p>
+<p class="font-label-mono text-label-mono text-primary-container tabular-nums mt-0.5" id="inspector-total">Total Fokus: 3,25 Jam</p>
+</div>
+<ul class="space-y-2 text-body-sm font-body-sm text-on-surface-variant" id="inspector-tasks">
+<li class="flex items-center justify-between gap-2">
+<span class="flex items-center gap-2 text-on-surface">
+<i class="w-4 h-4 text-secondary shrink-0" data-lucide="check-circle-2"></i>
+                  Wireframe SylaRadar
+                </span>
+<span class="font-label-mono text-label-mono tabular-nums">1,5j</span>
+</li>
+<li class="flex items-center justify-between gap-2">
+<span class="flex items-center gap-2 text-on-surface">
+<i class="w-4 h-4 text-secondary shrink-0" data-lucide="check-circle-2"></i>
+                  Latihan Query SQL
+                </span>
+<span class="font-label-mono text-label-mono tabular-nums">1,0j</span>
+</li>
+<li class="flex items-center justify-between gap-2">
+<span class="flex items-center gap-2 text-on-surface">
+<i class="w-4 h-4 text-secondary shrink-0" data-lucide="check-circle-2"></i>
+                  Ringkasan Modul OS
+                </span>
+<span class="font-label-mono text-label-mono tabular-nums">0,75j</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Bottom 2-Column Asymmetric Bento: Course Workload & Habit Analytics -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<!-- Left Bento Card (58% -> 7 cols): Course Workload & Progress -->
+<div class="lg:col-span-7 bg-surface-container border border-outline-variant/20 rounded-3xl p-6 flex flex-col justify-between gap-5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Distribusi Beban &amp; Progres Per Mata Kuliah</h2>
+<!-- Filter Pills -->
+<div class="flex items-center gap-1.5 bg-surface-container-low p-1 rounded-full border border-outline-variant/20 self-start sm:self-auto">
+<button class="filter-pill px-3 py-1 rounded-full text-label-md font-label-md bg-surface-container-highest text-on-surface transition-colors" data-filter="all" type="button">• Semua Mata Kuliah</button>
+<button class="filter-pill px-3 py-1 rounded-full text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-filter="praktikum" type="button">Praktikum</button>
+<button class="filter-pill px-3 py-1 rounded-full text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-filter="teori" type="button">Teori</button>
+</div>
+</div>
+<!-- Course Progress List -->
+<div class="space-y-4" id="course-list">
+<!-- Course 1 -->
+<div class="course-item space-y-2" data-category="teori">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-label-md font-label-md text-on-surface">IF304 • Interaksi Manusia Komputer</span>
+<div class="flex items-center gap-2 font-label-mono text-label-mono text-on-surface-variant tabular-nums">
+<span class="text-on-surface">28,5 Jam</span>
+<span>•</span>
+<span>4 Tugas, 1 Proyek</span>
+<span>•</span>
+<span class="text-primary-container">85% Selesai</span>
+</div>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container-high overflow-hidden">
+<div class="progress-fill h-full rounded-full bg-primary-container" data-target="85%"></div>
+</div>
+</div>
+<!-- Course 2 -->
+<div class="course-item space-y-2" data-category="praktikum">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-label-md font-label-md text-on-surface">IF302 • Sistem Operasi</span>
+<div class="flex items-center gap-2 font-label-mono text-label-mono text-on-surface-variant tabular-nums">
+<span class="text-on-surface">24,0 Jam</span>
+<span>•</span>
+<span>6 Laporan Praktikum</span>
+<span>•</span>
+<span class="text-primary-container">72% Selesai</span>
+</div>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container-high overflow-hidden">
+<div class="progress-fill h-full rounded-full bg-primary-container" data-target="72%"></div>
+</div>
+</div>
+<!-- Course 3 -->
+<div class="course-item space-y-2" data-category="praktikum">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-label-md font-label-md text-on-surface">IF305 • Basis Data</span>
+<div class="flex items-center gap-2 font-label-mono text-label-mono text-on-surface-variant tabular-nums">
+<span class="text-on-surface">19,5 Jam</span>
+<span>•</span>
+<span>3 Kuis, 3 Tugas</span>
+<span>•</span>
+<span class="text-primary-container">90% Selesai</span>
+</div>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container-high overflow-hidden">
+<div class="progress-fill h-full rounded-full bg-primary-container" data-target="90%"></div>
+</div>
+</div>
+<!-- Course 4 -->
+<div class="course-item space-y-2" data-category="teori">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-label-md font-label-md text-on-surface">IF301 • Metode Numerik</span>
+<div class="flex items-center gap-2 font-label-mono text-label-mono text-on-surface-variant tabular-nums">
+<span class="text-on-surface">16,0 Jam</span>
+<span>•</span>
+<span>4 Tugas Colab</span>
+<span>•</span>
+<span class="text-primary-container">80% Selesai</span>
+</div>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container-high overflow-hidden">
+<div class="progress-fill h-full rounded-full bg-primary-container" data-target="80%"></div>
+</div>
+</div>
+<!-- Course 5 -->
+<div class="course-item space-y-2" data-category="all">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-label-md font-label-md text-on-surface">Kegiatan Organisasi (HIMA)</span>
+<div class="flex items-center gap-2 font-label-mono text-label-mono text-on-surface-variant tabular-nums">
+<span class="text-on-surface">18,0 Jam</span>
+<span>•</span>
+<span>9 Agenda</span>
+<span>•</span>
+<span class="text-secondary">Terkelola</span>
+</div>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container-high overflow-hidden">
+<div class="progress-fill h-full rounded-full bg-secondary" data-target="92%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Bento Card (42% -> 5 cols): Habit Analytics & Pekan Neraka Log -->
+<div class="lg:col-span-5 bg-surface-container border border-outline-variant/20 rounded-3xl p-6 flex flex-col justify-between gap-6">
+<div class="space-y-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Evaluasi Kebiasaan &amp; Log Pekan Neraka</h2>
+<!-- Dual-Segment Comparison Bar -->
+<div class="space-y-2.5 bg-surface-container-low border border-outline-variant/20 rounded-2xl p-4">
+<div class="flex items-center justify-between text-label-mono font-label-mono tabular-nums">
+<span class="text-secondary">Selesai Lewat Cicilan Harian (78%)</span>
+<span class="text-primary-container">Mepet H-1 (22%)</span>
+</div>
+<div class="h-3 w-full rounded-full bg-surface-container-high overflow-hidden flex gap-1">
+<div class="progress-fill h-full rounded-l-full bg-secondary" data-target="78%"></div>
+<div class="progress-fill h-full rounded-r-full bg-primary-container" data-target="22%"></div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+              Mayoritas tugas diselesaikan bertahap minimal 3 hari sebelum tenggat.
+            </p>
+</div>
+</div>
+<!-- Neutralized Pekan Neraka Log -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface">Log Pekan Neraka Dinetralkan</span>
+<span class="font-label-mono text-label-mono text-secondary tabular-nums">16,0 Jam Dihemat</span>
+</div>
+<div class="space-y-2.5">
+<div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-surface-container-low border border-outline-variant/20">
+<div class="flex items-center gap-2.5">
+<i class="w-4 h-4 text-secondary shrink-0" data-lucide="shield-check"></i>
+<span class="text-label-md font-label-md text-on-surface">Minggu ke-6</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant tabular-nums">
+                23,5j → <span class="text-secondary">17,5j</span>
+</span>
+</div>
+<div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-surface-container-low border border-outline-variant/20">
+<div class="flex items-center gap-2.5">
+<i class="w-4 h-4 text-secondary shrink-0" data-lucide="shield-check"></i>
+<span class="text-label-md font-label-md text-on-surface">Minggu ke-5</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant tabular-nums">
+                21,0j → <span class="text-secondary">16,0j</span>
+</span>
+</div>
+<div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-surface-container-low border border-outline-variant/20">
+<div class="flex items-center gap-2.5">
+<i class="w-4 h-4 text-secondary shrink-0" data-lucide="shield-check"></i>
+<span class="text-label-md font-label-md text-on-surface">Minggu ke-3</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant tabular-nums">
+                22,0j → <span class="text-secondary">17,0j</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Generate 7x16 GitHub-style Consistency Heatmap
+    const days = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+    const levelClasses = [
+      "bg-surface-container-high border border-outline-variant/20", // 0: 0 jam
+      "bg-on-primary-fixed",                                         // 1: <1j
+      "bg-on-primary-fixed-variant",                                 // 2: 1-2j
+      "bg-inverse-primary",                                          // 3: 3-4j
+      "bg-primary-container"                                         // 4: >4j
+    ];
+
+    const sampleTasks = [
+      { name: "Wireframe SylaRadar", hours: "1,5j" },
+      { name: "Latihan Query SQL", hours: "1,0j" },
+      { name: "Ringkasan Modul OS", hours: "0,75j" },
+      { name: "Eksperimen Metode Numerik", hours: "1,25j" },
+      { name: "Review Paper IMK", hours: "0,5j" }
+    ];
+
+    const gridContainer = document.getElementById("heatmap-grid");
+    const inspector = document.getElementById("day-inspector");
+    const inspectorDate = document.getElementById("inspector-date");
+    const inspectorTotal = document.getElementById("inspector-total");
+    const inspectorTasks = document.getElementById("inspector-tasks");
+
+    let selectedCell = null;
+
+    days.forEach((dayName, rowIdx) => {
+      const rowEl = document.createElement("div");
+      rowEl.className = "grid grid-cols-[36px_repeat(16,minmax(0,1fr))] gap-1.5 items-center";
+
+      const label = document.createElement("span");
+      label.className = "text-label-mono font-label-mono text-on-surface-variant";
+      label.textContent = dayName;
+      rowEl.appendChild(label);
+
+      for (let colIdx = 0; colIdx < 16; colIdx++) {
+        // Deterministic realistic pattern with higher intensity in recent weeks
+        const seed = (rowIdx * 7 + colIdx * 13) % 11;
+        let level = 0;
+        if (colIdx >= 11) {
+          level = seed > 8 ? 4 : seed > 5 ? 3 : seed > 2 ? 2 : 1;
+        } else {
+          level = seed > 9 ? 4 : seed > 6 ? 3 : seed > 3 ? 2 : seed > 1 ? 1 : 0;
+        }
+
+        // Force Thursday (rowIdx === 3), Week 14 (colIdx === 13) as the default highlighted day
+        const isDefault = rowIdx === 3 && colIdx === 13;
+        if (isDefault) level = 3;
+
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = `heatmap-cell w-full aspect-square rounded-[6px] ${levelClasses[level]} focus:outline-none`;
+        cell.style.animationDelay = `${(rowIdx + colIdx) * 12}ms`;
+
+        const hoursMap = ["0 Jam", "0,75 Jam", "1,5 Jam", "3,25 Jam", "4,5 Jam"];
+        const dateLabel = isDefault
+          ? "Kamis, 4 Desember 2026"
+          : `${dayName}, Minggu ke-${colIdx + 1} (Sem Ganjil 2026)`;
+
+        cell.setAttribute("aria-label", `${dateLabel} • ${hoursMap[level]}`);
+
+        if (isDefault) {
+          cell.classList.add("is-selected", "ring-2", "ring-primary-container");
+          selectedCell = cell;
+        }
+
+        const updateInspector = () => {
+          if (selectedCell && selectedCell !== cell) {
+            selectedCell.classList.remove("is-selected", "ring-2", "ring-primary-container");
+          }
+          cell.classList.add("is-selected", "ring-2", "ring-primary-container");
+          selectedCell = cell;
+
+          inspector.style.opacity = "0.4";
+          setTimeout(() => {
+            inspectorDate.textContent = dateLabel;
+            inspectorTotal.textContent = `Total Fokus: ${hoursMap[level]}`;
+
+            if (level === 0) {
+              inspectorTasks.innerHTML = `<li class="text-body-sm font-body-sm text-on-surface-variant">Tidak ada sesi fokus tercatat (Hari Istirahat).</li>`;
+            } else if (isDefault) {
+              inspectorTasks.innerHTML = `
+                <li class="flex items-center justify-between gap-2">
+                  <span class="flex items-center gap-2 text-on-surface"><i data-lucide="check-circle-2" class="w-4 h-4 text-secondary shrink-0"></i>Wireframe SylaRadar</span>
+                  <span class="font-label-mono text-label-mono tabular-nums">1,5j</span>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                  <span class="flex items-center gap-2 text-on-surface"><i data-lucide="check-circle-2" class="w-4 h-4 text-secondary shrink-0"></i>Latihan Query SQL</span>
+                  <span class="font-label-mono text-label-mono tabular-nums">1,0j</span>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                  <span class="flex items-center gap-2 text-on-surface"><i data-lucide="check-circle-2" class="w-4 h-4 text-secondary shrink-0"></i>Ringkasan Modul OS</span>
+                  <span class="font-label-mono text-label-mono tabular-nums">0,75j</span>
+                </li>
+              `;
+            } else {
+              const count = Math.min(level, 3);
+              let html = "";
+              for (let i = 0; i < count; i++) {
+                const t = sampleTasks[(rowIdx + colIdx + i) % sampleTasks.length];
+                html += `
+                  <li class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-2 text-on-surface"><i data-lucide="check-circle-2" class="w-4 h-4 text-secondary shrink-0"></i>${t.name}</span>
+                    <span class="font-label-mono text-label-mono tabular-nums">${t.hours}</span>
+                  </li>
+                `;
+              }
+              inspectorTasks.innerHTML = html;
+            }
+            lucide.createIcons();
+            inspector.style.opacity = "1";
+          }, 120);
+        };
+
+        cell.addEventListener("click", updateInspector);
+        cell.addEventListener("mouseenter", updateInspector);
+        rowEl.appendChild(cell);
+      }
+
+      gridContainer.appendChild(rowEl);
+    });
+
+    // Animate horizontal progress bars on load
+    window.addEventListener("DOMContentLoaded", () => {
+      requestAnimationFrame(() => {
+        document.querySelectorAll(".progress-fill").forEach((bar) => {
+          bar.style.width = bar.getAttribute("data-target");
+        });
+      });
+    });
+
+    // Course Filter Pills
+    const filterButtons = document.querySelectorAll(".filter-pill");
+    const courseItems = document.querySelectorAll(".course-item");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+
+        filterButtons.forEach((b) => {
+          b.classList.remove("bg-surface-container-highest", "text-on-surface");
+          b.classList.add("text-on-surface-variant");
+        });
+        btn.classList.add("bg-surface-container-highest", "text-on-surface");
+        btn.classList.remove("text-on-surface-variant");
+
+        courseItems.forEach((item) => {
+          const cat = item.getAttribute("data-category");
+          if (filter === "all" || cat === filter) {
+            item.style.display = "block";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+</body></html>

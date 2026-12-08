@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SylaRadar — Daily Action &amp; Task Breakdown</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#380d00",
+            "surface-dim": "#131313",
+            "secondary-container": "#00834b",
+            "primary-fixed-dim": "#ffb59a",
+            "on-surface": "#e5e2e1",
+            "primary-fixed": "#ffdbcf",
+            "secondary": "#73db9a",
+            "primary": "#ffbaa1",
+            "on-secondary-fixed": "#00210f",
+            "error-container": "#93000a",
+            "on-primary-container": "#722c0e",
+            "inverse-primary": "#974727",
+            "on-secondary-fixed-variant": "#00522d",
+            "surface-tint": "#ffb59a",
+            "on-background": "#e5e2e1",
+            "on-secondary-container": "#e5ffe9",
+            "on-tertiary-container": "#324900",
+            "primary-container": "#f9946e",
+            "on-surface-variant": "#dbc1b9",
+            "on-error": "#690005",
+            "tertiary-container": "#9bb965",
+            "on-tertiary": "#243600",
+            "on-error-container": "#ffdad6",
+            "on-primary": "#5b1b00",
+            "inverse-surface": "#e5e2e1",
+            "on-tertiary-fixed": "#131f00",
+            "surface-container-lowest": "#0e0e0e",
+            "surface-container-low": "#1c1b1b",
+            "tertiary": "#b6d57d",
+            "on-primary-fixed-variant": "#793012",
+            "surface-container-highest": "#353534",
+            "tertiary-fixed-dim": "#b3d17a",
+            "background": "#131313",
+            "inverse-on-surface": "#313030",
+            "surface-variant": "#353534",
+            "outline-variant": "#55433d",
+            "on-tertiary-fixed-variant": "#364e03",
+            "surface-container-high": "#2a2a2a",
+            "outline": "#a38c84",
+            "on-secondary": "#00391d",
+            "surface": "#131313",
+            "secondary-fixed": "#8ff8b4",
+            "surface-container": "#201f1f",
+            "error": "#ffb4ab",
+            "tertiary-fixed": "#ceee93",
+            "surface-bright": "#393939",
+            "secondary-fixed-dim": "#73db9a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "metric-md": ["JetBrains Mono"],
+            "label-mono": ["JetBrains Mono"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "metric-lg": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "metric-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "metric-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #131313;
+      color: #e5e2e1;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes bentoFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .bento-enter {
+      opacity: 0;
+      animation: bentoFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.05s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.18s; }
+    .delay-4 { animation-delay: 0.24s; }
+    .delay-5 { animation-delay: 0.30s; }
+
+    @keyframes subtlePulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(115, 219, 154, 0.15);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(115, 219, 154, 0);
+      }
+    }
+
+    .banner-pulse {
+      animation: subtlePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes timerRing {
+      from {
+        stroke-dashoffset: 289;
+      }
+      to {
+        stroke-dashoffset: 10;
+      }
+    }
+
+    .timer-circle-progress {
+      transition: stroke-dashoffset 1s linear;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- TOP FLOATING PILL NAVIGATION -->
+<header class="sticky top-4 z-40 px-4 sm:px-6">
+<nav class="bg-surface-container dark:bg-surface-container border border-outline-variant/20 dark:border-outline-variant/20 rounded-full flex justify-between items-center w-full max-w-7xl mx-auto px-4 sm:px-6 py-2.5">
+<!-- Brand Logo -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center">
+<i class="w-4 h-4 text-primary-container" data-lucide="radar" stroke-width="1.75"></i>
+</div>
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface tracking-tight font-bold">SylaRadar</span>
+</div>
+<!-- Center Navigation Links (Desktop) -->
+<div class="hidden md:flex items-center gap-1 bg-surface-container-low p-1 rounded-full border border-outline-variant/20">
+<a class="px-4 py-1.5 rounded-full text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">Radar</a>
+<a class="px-4 py-1.5 rounded-full bg-surface-container-highest text-primary dark:text-primary font-label-md text-label-md font-medium flex items-center gap-2 border border-outline-variant/30 active:scale-95 transition-all duration-150" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container shadow-[0_0_8px_rgba(249,148,110,0.8)]"></span>
+<span>Tugas</span>
+</a>
+<a class="px-4 py-1.5 rounded-full text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">Kalender</a>
+<a class="px-4 py-1.5 rounded-full text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">Input</a>
+<a class="px-4 py-1.5 rounded-full text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors duration-150" href="#">Laporan</a>
+</div>
+<!-- Right Actions & Profile Pill -->
+<div class="flex items-center gap-2">
+<button aria-label="Cari tugas" class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant/25 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-outline-variant/50 transition-colors duration-150 active:scale-95" type="button">
+<i class="w-4 h-4" data-lucide="search" stroke-width="1.6"></i>
+</button>
+<button aria-label="Notifikasi" class="relative w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant/25 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-outline-variant/50 transition-colors duration-150 active:scale-95" type="button">
+<i class="w-4 h-4" data-lucide="bell" stroke-width="1.6"></i>
+<span class="absolute top-2 right-2.5 w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+</button>
+<div class="hidden sm:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1 rounded-full bg-surface-container-high border border-outline-variant/25">
+<div class="w-7 h-7 rounded-full bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary font-label-mono text-label-mono">
+            RA
+          </div>
+<span class="text-label-md font-label-md text-on-surface whitespace-nowrap">Raditya Arva • Informatika Sem 3</span>
+</div>
+</div>
+</nav>
+</header>
+<!-- MAIN CANVAS -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-12 space-y-5">
+<!-- SUB-VIEW SWITCHER & HERO HEADER -->
+<section class="bento-enter delay-1 space-y-5">
+<!-- Sub-view Switcher -->
+<div class="flex items-center justify-between flex-wrap gap-3">
+<div class="inline-flex items-center p-1 rounded-full bg-surface-container border border-outline-variant/25">
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface text-label-md font-label-md flex items-center gap-2 border border-outline-variant/30" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Aksi Hari Ini &amp; Pecah Tugas</span>
+</button>
+<button class="px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface text-label-md font-label-md transition-colors" type="button">
+            Kanban Prioritas
+          </button>
+</div>
+<span class="text-label-mono font-label-mono text-on-surface-variant hidden sm:inline-flex items-center gap-1.5">
+<i class="w-3.5 h-3.5 text-primary" data-lucide="calendar-clock" stroke-width="1.6"></i>
+<span>Semester 3 • Minggu ke-6 Aktif</span>
+</span>
+</div>
+<!-- Hero Title + Right KPI Strip -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface leading-tight">
+            Daily Action<br/>
+<span class="text-on-surface-variant">&amp; Task Breakdown</span>
+</h1>
+</div>
+<!-- 3 Compact KPI Modules -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full lg:w-auto">
+<!-- KPI 1 -->
+<div class="bg-surface-container border border-outline-variant/25 rounded-2xl p-3.5 flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant/25 flex items-center justify-center shrink-0">
+<i class="w-5 h-5 text-primary-container" data-lucide="clock" stroke-width="1.6"></i>
+</div>
+<div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Kapasitas Hari Ini</p>
+<p class="text-metric-md font-metric-md text-on-surface tabular-nums">2,5 / 3,0 Jam</p>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container border border-outline-variant/25 rounded-2xl p-3.5 flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant/25 flex items-center justify-center shrink-0">
+<i class="w-5 h-5 text-tertiary" data-lucide="layers" stroke-width="1.6"></i>
+</div>
+<div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Tugas Dicicil</p>
+<p class="text-metric-md font-metric-md text-on-surface tabular-nums">4 Sub-tugas</p>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container border border-outline-variant/25 rounded-2xl p-3.5 flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant/25 flex items-center justify-center shrink-0">
+<i class="w-5 h-5 text-secondary" data-lucide="activity" stroke-width="1.6"></i>
+</div>
+<div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Status Minggu ke-6</p>
+<div class="flex items-baseline gap-2">
+<p class="text-metric-md font-metric-md text-tertiary">Kuning</p>
+<span class="text-body-sm font-body-sm text-secondary whitespace-nowrap">Turun dari Merah ↘</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Full-width Live Workload Reduction Feedback Banner -->
+<div class="banner-pulse bg-surface-container border border-secondary/25 rounded-full px-4 sm:px-5 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-secondary/15 text-secondary shrink-0">
+<i class="w-3.5 h-3.5" data-lucide="check" stroke-width="2"></i>
+</span>
+<p class="text-body-md font-body-md text-on-surface">
+<span class="text-secondary font-medium">Rencana Diterapkan:</span> Kepadatan Minggu ke-6 turun dari <span class="font-label-mono text-label-mono text-primary tabular-nums">23,5 Jam (Merah)</span> menjadi <span class="font-label-mono text-label-mono text-tertiary tabular-nums">17,5 Jam (Kuning)</span>
+</p>
+</div>
+<button class="shrink-0 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/30 text-label-md font-label-md text-on-surface transition-all active:scale-95" id="copy-wa-summary" type="button">
+<i class="w-3.5 h-3.5 text-secondary" data-lucide="copy" stroke-width="1.75"></i>
+<span>Salin Ringkasan ke WhatsApp</span>
+</button>
+</div>
+</section>
+<!-- 3-COLUMN ASYMMETRIC BENTO WORKSPACE -->
+<section class="grid grid-cols-1 lg:grid-cols-[34fr_36fr_30fr] gap-4 items-start">
+<!-- LEFT BENTO CARD (34%): Collision Inspector -->
+<article class="bento-enter delay-2 bg-surface-container border border-outline-variant/25 rounded-[24px] p-6 space-y-5">
+<!-- Card Header -->
+<div class="flex items-start justify-between gap-3">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Collision Inspector</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Deteksi bentrok beban &amp; bobot nilai</p>
+</div>
+<div class="inline-flex items-center gap-1 bg-surface-container-high border border-outline-variant/25 rounded-full px-2.5 py-1">
+<button aria-label="Minggu sebelumnya" class="text-on-surface-variant hover:text-on-surface p-0.5" type="button">
+<i class="w-3.5 h-3.5" data-lucide="chevron-left" stroke-width="1.75"></i>
+</button>
+<span class="text-label-mono font-label-mono text-on-surface px-1">Minggu ke-6</span>
+<button aria-label="Minggu berikutnya" class="text-on-surface-variant hover:text-on-surface p-0.5" type="button">
+<i class="w-3.5 h-3.5" data-lucide="chevron-right" stroke-width="1.75"></i>
+</button>
+</div>
+</div>
+<!-- Status Badge -->
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary text-on-tertiary text-label-mono font-label-mono font-semibold tabular-nums">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary"></span>
+            17,5 Jam • Terkendali
+          </span>
+<span class="text-label-mono font-label-mono text-on-surface-variant tabular-nums">Batas: 21,0j</span>
+</div>
+<!-- Visual Stacked Bar -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-2xl p-4 space-y-3">
+<div class="flex justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Distribusi Beban Mingguan</span>
+<span class="font-label-mono text-label-mono text-on-surface tabular-nums">83% Kapasitas</span>
+</div>
+<div class="relative h-4 w-full bg-surface-container-high rounded-full overflow-hidden flex">
+<!-- Beban Kuliah: 14.5 / 21.0 = 69% -->
+<div class="h-full bg-primary-container transition-all duration-700 ease-out" style="width: 69%;" title="Beban Kuliah: 14,5 Jam"></div>
+<!-- Organisasi: 3.0 / 21.0 = 14.3% -->
+<div class="h-full bg-tertiary transition-all duration-700 ease-out" style="width: 14.3%;" title="Organisasi: 3,0 Jam"></div>
+<!-- 21.0j limit marker -->
+<div class="absolute right-0 top-0 bottom-0 w-0.5 bg-on-surface/40"></div>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm pt-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="text-on-surface-variant">Beban Kuliah <span class="font-label-mono text-on-surface tabular-nums">(14,5j)</span></span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="text-on-surface-variant">Organisasi <span class="font-label-mono text-on-surface tabular-nums">(3,0j)</span></span>
+</div>
+</div>
+</div>
+<!-- Colliding Items List -->
+<div class="space-y-2.5">
+<div class="flex items-center justify-between">
+<h3 class="text-label-md font-label-md text-on-surface-variant">Daftar Tugas Berimpitan</h3>
+<span class="text-label-mono font-label-mono text-on-surface-variant">3 Item</span>
+</div>
+<!-- Item 1 -->
+<div class="bg-surface-container-low hover:bg-surface-container-high/60 border border-outline-variant/20 rounded-2xl p-3.5 transition-colors space-y-2.5">
+<div class="flex items-start justify-between gap-2">
+<div>
+<p class="text-body-md font-body-md font-medium text-on-surface">Proyek Desain Antarmuka IMK</p>
+<p class="text-label-mono font-label-mono text-primary mt-0.5 tabular-nums">IF304 • 30% UTS • 6,0 Jam</p>
+</div>
+<button class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant/30 text-body-sm font-body-sm text-on-surface hover:border-primary-container/50 transition-colors active:scale-95" type="button">
+<i class="w-3 h-3 text-primary-container" data-lucide="calendar-plus" stroke-width="1.75"></i>
+<span>Geser</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-low hover:bg-surface-container-high/60 border border-outline-variant/20 rounded-2xl p-3.5 transition-colors space-y-2.5">
+<div class="flex items-start justify-between gap-2">
+<div>
+<p class="text-body-md font-body-md font-medium text-on-surface">Laporan Praktikum Sistem Operasi</p>
+<p class="text-label-mono font-label-mono text-on-surface-variant mt-0.5 tabular-nums">IF302 • 15% • 4,5 Jam</p>
+</div>
+<button class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant/30 text-body-sm font-body-sm text-on-surface hover:border-primary-container/50 transition-colors active:scale-95" type="button">
+<i class="w-3 h-3 text-primary-container" data-lucide="calendar-plus" stroke-width="1.75"></i>
+<span>Geser</span>
+</button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-low hover:bg-surface-container-high/60 border border-outline-variant/20 rounded-2xl p-3.5 transition-colors space-y-2.5">
+<div class="flex items-start justify-between gap-2">
+<div>
+<p class="text-body-md font-body-md font-medium text-on-surface">Kuis Normalisasi Basis Data</p>
+<p class="text-label-mono font-label-mono text-on-surface-variant mt-0.5 tabular-nums">IF305 • 15% • 4,0 Jam</p>
+</div>
+<button class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant/30 text-body-sm font-body-sm text-on-surface hover:border-primary-container/50 transition-colors active:scale-95" type="button">
+<i class="w-3 h-3 text-primary-container" data-lucide="calendar-plus" stroke-width="1.75"></i>
+<span>Geser</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- CENTER BENTO CARD (36%): Auto-Breakdown Tugas Besar (Micro-Steps) -->
+<article class="bento-enter delay-3 bg-surface-container border border-outline-variant/25 rounded-[24px] p-6 space-y-5">
+<!-- Header -->
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Pecah Tugas: Proyek IMK</h2>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Estimasi total 3,5 jam dibagi menjadi 4 sesi fokus</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary text-label-mono font-label-mono shrink-0">
+<i class="w-3 h-3" data-lucide="sparkles" stroke-width="1.75"></i>
+              Saran SylaAI
+            </span>
+</div>
+<!-- User Control Buttons -->
+<div class="flex flex-wrap items-center gap-2">
+<button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-fixed text-label-md font-label-md font-semibold hover:opacity-90 transition-opacity active:scale-95" type="button">
+              Terima Semua
+            </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/30 text-on-surface text-label-md font-label-md hover:border-outline-variant/60 transition-colors active:scale-95" type="button">
+              Reset
+            </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/30 text-on-surface-variant hover:text-on-surface text-label-md font-label-md transition-colors active:scale-95" type="button">
+              Ingatkan Saya Nanti
+            </button>
+</div>
+</div>
+<!-- Vertical Connected Timeline -->
+<div class="relative pl-6 space-y-3 before:content-[''] before:absolute before:left-[9px] before:top-3 before:bottom-3 before:w-px before:bg-outline-variant/35">
+<!-- Langkah 1: Selesai -->
+<div class="relative bg-surface-container-low border border-outline-variant/20 rounded-2xl p-3.5">
+<span class="absolute -left-[22px] top-4 w-3.5 h-3.5 rounded-full bg-secondary border-2 border-surface-container flex items-center justify-center"></span>
+<div class="flex items-center justify-between gap-2 mb-1">
+<span class="text-label-mono font-label-mono text-on-surface-variant tabular-nums">Langkah 1 (Hari Ini • 45 mnt)</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary/15 text-secondary text-label-mono font-label-mono">Selesai</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant line-through">Audit 3 temuan wawancara &amp; user persona</p>
+</div>
+<!-- Langkah 2: Aktif -->
+<div class="relative bg-surface-container-high/70 border border-primary-container/40 rounded-2xl p-3.5">
+<span class="absolute -left-[22px] top-4 w-3.5 h-3.5 rounded-full bg-primary-container border-2 border-surface-container shadow-[0_0_8px_rgba(249,148,110,0.7)]"></span>
+<div class="flex items-center justify-between gap-2 mb-1">
+<span class="text-label-mono font-label-mono text-primary tabular-nums">Langkah 2 (Hari Ini • 1,0 Jam)</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/15 text-primary text-label-mono font-label-mono">Aktif</span>
+</div>
+<p class="text-body-md font-body-md font-medium text-on-surface">Sketsa wireframe low-fidelity 6 layar utama</p>
+</div>
+<!-- Langkah 3: Besok + Drag Handle & Geser Hari -->
+<div class="relative bg-surface-container-low border border-outline-variant/20 rounded-2xl p-3.5 group">
+<span class="absolute -left-[22px] top-4 w-3.5 h-3.5 rounded-full bg-surface-container-highest border-2 border-outline-variant"></span>
+<div class="flex items-center justify-between gap-2 mb-1.5">
+<span class="text-label-mono font-label-mono text-on-surface-variant tabular-nums">Langkah 3 (Besok • 1,0 Jam)</span>
+<div class="flex items-center gap-1.5">
+<button class="px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant/30 text-body-sm font-body-sm text-on-surface hover:border-primary-container/50 transition-colors" type="button">
+                  Geser Hari
+                </button>
+<span class="text-on-surface-variant cursor-grab" title="Seret untuk ubah urutan">
+<i class="w-4 h-4" data-lucide="grip-vertical" stroke-width="1.6"></i>
+</span>
+</div>
+</div>
+<p class="text-body-md font-body-md text-on-surface">Susun token warna &amp; komponen kartu di Figma</p>
+</div>
+<!-- Langkah 4: Kamis + Duration Stepper -->
+<div class="relative bg-surface-container-low border border-outline-variant/20 rounded-2xl p-3.5">
+<span class="absolute -left-[22px] top-4 w-3.5 h-3.5 rounded-full bg-surface-container-highest border-2 border-outline-variant"></span>
+<div class="flex items-center justify-between gap-2 mb-1.5">
+<span class="text-label-mono font-label-mono text-on-surface-variant tabular-nums">Langkah 4 (Kamis • <span id="step4-duration">45</span> mnt)</span>
+<div class="inline-flex items-center bg-surface-container-high border border-outline-variant/30 rounded-full p-0.5">
+<button aria-label="Kurangi durasi" class="w-6 h-6 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors" id="step4-minus" type="button">
+<i class="w-3 h-3" data-lucide="minus" stroke-width="2"></i>
+</button>
+<span class="px-1.5 text-label-mono font-label-mono text-on-surface tabular-nums">15m</span>
+<button aria-label="Tambah durasi" class="w-6 h-6 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors" id="step4-plus" type="button">
+<i class="w-3 h-3" data-lucide="plus" stroke-width="2"></i>
+</button>
+</div>
+</div>
+<p class="text-body-md font-body-md text-on-surface">Uji alur navigasi &amp; ekspor tautan prototipe</p>
+</div>
+</div>
+</article>
+<!-- RIGHT BENTO CARD (30%): Focus Timer, Offline Vault & Group Split -->
+<div class="bento-enter delay-4 space-y-4">
+<!-- Top Module: Built-in Focus Timer -->
+<article class="bg-surface-container border border-outline-variant/25 rounded-[24px] p-5 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Focus Timer</h2>
+<span class="text-label-mono font-label-mono text-primary">Sesi 25:00</span>
+</div>
+<div class="flex items-center gap-4">
+<!-- Circular SVG Countdown Ring -->
+<div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+<svg class="w-24 h-24 -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container-high" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary-container timer-circle-progress" cx="50" cy="50" fill="transparent" id="timer-ring" r="42" stroke="currentColor" stroke-dasharray="263.89" stroke-dashoffset="7.9" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-metric-md font-metric-md text-on-surface tabular-nums" id="timer-display">24:15</span>
+</div>
+</div>
+<div class="space-y-1 min-w-0">
+<p class="text-body-sm font-body-sm text-on-surface-variant">Mikro-tugas aktif:</p>
+<p class="text-body-md font-body-md font-medium text-on-surface truncate">Sketsa wireframe low-fidelity</p>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<button class="px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant/30 text-label-md font-label-md text-on-surface hover:border-outline-variant/60 transition-colors active:scale-95" id="timer-toggle" type="button">
+              Jeda
+            </button>
+<button class="flex-1 px-4 py-2 rounded-full bg-primary-container text-on-primary-fixed text-label-md font-label-md font-semibold hover:opacity-90 transition-opacity active:scale-95 text-center" type="button">
+              Selesai &amp; Catat ke Streak
+            </button>
+</div>
+</article>
+<!-- Middle Module: Offline Task Vault (Brankas Modul) -->
+<article class="bg-surface-container border border-outline-variant/25 rounded-[24px] p-5 space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Brankas Modul</h2>
+<span class="inline-flex items-center gap-1.5 text-label-mono font-label-mono text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+              Offline Siap
+            </span>
+</div>
+<div class="space-y-2">
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-2.5 flex items-center gap-2.5">
+<i class="w-4 h-4 text-primary shrink-0" data-lucide="file-text" stroke-width="1.6"></i>
+<div class="min-w-0 flex-1">
+<p class="text-body-sm font-body-sm text-on-surface truncate">Modul_05_Heuristic_Evaluation.pdf</p>
+<p class="text-label-mono font-label-mono text-secondary text-[11px]">Tersimpan Offline</p>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-2.5 flex items-center gap-2.5">
+<i class="w-4 h-4 text-tertiary shrink-0" data-lucide="image" stroke-width="1.6"></i>
+<div class="min-w-0 flex-1">
+<p class="text-body-sm font-body-sm text-on-surface truncate">Screenshot_Instruksi_Dosen_WA.png</p>
+<p class="text-label-mono font-label-mono text-secondary text-[11px]">Tersimpan Offline</p>
+</div>
+</div>
+</div>
+</article>
+<!-- Bottom Module: Mini Group Split -->
+<article class="bg-surface-container border border-outline-variant/25 rounded-[24px] p-5 space-y-3.5">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Progres Tim: Proyek IMK</h2>
+<i class="w-4 h-4 text-on-surface-variant" data-lucide="users" stroke-width="1.6"></i>
+</div>
+<div class="space-y-2.5">
+<div class="space-y-1">
+<div class="flex justify-between text-body-sm font-body-sm">
+<span class="text-on-surface">Raditya</span>
+<span class="font-label-mono text-label-mono text-primary tabular-nums">75%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-body-sm font-body-sm">
+<span class="text-on-surface">Rojana</span>
+<span class="font-label-mono text-label-mono text-secondary tabular-nums">100%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-body-sm font-body-sm">
+<span class="text-on-surface">Stephani</span>
+<span class="font-label-mono text-label-mono text-tertiary tabular-nums">50%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 50%;"></div>
+</div>
+</div>
+</div>
+<button class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/30 text-label-md font-label-md text-on-surface transition-colors active:scale-95" id="copy-wa-group" type="button">
+<i class="w-3.5 h-3.5 text-secondary" data-lucide="share-2" stroke-width="1.75"></i>
+<span>Salin Update ke Grup WA</span>
+</button>
+</article>
+</div>
+</section>
+</main>
+<script>
+    lucide.createIcons();
+
+    // Interactive Step 4 Duration Stepper
+    let step4Minutes = 45;
+    const step4El = document.getElementById('step4-duration');
+    document.getElementById('step4-minus')?.addEventListener('click', () => {
+      if (step4Minutes > 15) {
+        step4Minutes -= 15;
+        step4El.textContent = step4Minutes;
+      }
+    });
+    document.getElementById('step4-plus')?.addEventListener('click', () => {
+      if (step4Minutes < 120) {
+        step4Minutes += 15;
+        step4El.textContent = step4Minutes;
+      }
+    });
+
+    // Interactive Focus Timer
+    let totalSeconds = 24 * 60 + 15;
+    const maxSeconds = 25 * 60;
+    const circumference = 263.89;
+    let isRunning = true;
+    const timerDisplay = document.getElementById('timer-display');
+    const timerRing = document.getElementById('timer-ring');
+    const timerToggle = document.getElementById('timer-toggle');
+
+    function updateTimerUI() {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      const progress = 1 - (totalSeconds / maxSeconds);
+      timerRing.style.strokeDashoffset = (circumference * progress).toFixed(2);
+    }
+
+    setInterval(() => {
+      if (isRunning && totalSeconds > 0) {
+        totalSeconds--;
+        updateTimerUI();
+      }
+    }, 1000);
+
+    timerToggle?.addEventListener('click', () => {
+      isRunning = !isRunning;
+      timerToggle.textContent = isRunning ? 'Jeda' : 'Lanjut';
+    });
+
+    // Copy to WhatsApp Feedback
+    function attachCopyFeedback(btnId, originalText) {
+      const btn = document.getElementById(btnId);
+      btn?.addEventListener('click', () => {
+        const span = btn.querySelector('span');
+        if (span) {
+          span.textContent = 'Tersalin ke Clipboard';
+          setTimeout(() => {
+            span.textContent = originalText;
+          }, 2000);
+        }
+      });
+    }
+    attachCopyFeedback('copy-wa-summary', 'Salin Ringkasan ke WhatsApp');
+    attachCopyFeedback('copy-wa-group', 'Salin Update ke Grup WA');
+  </script>
+</body></html>

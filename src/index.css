@@ -1,0 +1,278 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-surface: #131313;
+  --color-surface-dim: #131313;
+  --color-surface-bright: #393939;
+  --color-surface-variant: #353534;
+  --color-surface-container-lowest: #0e0e0e;
+  --color-surface-container-low: #191818;
+  --color-surface-container: #1e1d1d;
+  --color-surface-container-high: #282727;
+  --color-surface-container-highest: #333232;
+  --color-surface-tint: #ffb59a;
+
+  --color-background: #131313;
+  --color-on-background: #e5e2e1;
+  --color-on-surface: #e5e2e1;
+  --color-on-surface-variant: #cbb7b0;
+  --color-inverse-surface: #e5e2e1;
+  --color-inverse-on-surface: #313030;
+
+  --color-primary: #ffbaa1;
+  --color-primary-container: #f9946e;
+  --color-primary-fixed: #ffdbcf;
+  --color-primary-fixed-dim: #ffb59a;
+  --color-on-primary: #5b1b00;
+  --color-on-primary-container: #722c0e;
+  --color-on-primary-fixed: #380d00;
+  --color-on-primary-fixed-variant: #793012;
+  --color-inverse-primary: #974727;
+
+  --color-secondary: #73db9a;
+  --color-secondary-container: #00834b;
+  --color-secondary-fixed: #8ff8b4;
+  --color-secondary-fixed-dim: #73db9a;
+  --color-on-secondary: #00391d;
+  --color-on-secondary-container: #e5ffe9;
+  --color-on-secondary-fixed: #00210f;
+  --color-on-secondary-fixed-variant: #00522d;
+
+  --color-tertiary: #b6d57d;
+  --color-tertiary-container: #9bb965;
+  --color-tertiary-fixed: #ceee93;
+  --color-tertiary-fixed-dim: #b3d17a;
+  --color-on-tertiary: #243600;
+  --color-on-tertiary-container: #324900;
+  --color-on-tertiary-fixed: #131f00;
+  --color-on-tertiary-fixed-variant: #364e03;
+
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+  --color-on-error: #690005;
+  --color-on-error-container: #ffdad6;
+
+  --color-outline: #a38c84;
+  --color-outline-variant: #4d3e39;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    background-color: #131313;
+    color: #e5e2e1;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0.005em;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+.font-headline {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Refined compact surface card */
+.bento-card {
+  background-color: rgba(30, 29, 29, 0.92);
+  border: 1px solid rgba(85, 67, 61, 0.24);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 3D Perspective Entry */
+@keyframes perspective3dEnter {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(6deg) translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+.animate-stagger {
+  animation: perspective3dEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: center top;
+}
+
+.animate-delay-1 {
+  animation-delay: 50ms;
+}
+.animate-delay-2 {
+  animation-delay: 100ms;
+}
+.animate-delay-3 {
+  animation-delay: 150ms;
+}
+
+/* 3D Card Stage & Depth Layers */
+.card-3d-stage {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-3d-pop {
+  transform: translateZ(14px);
+}
+
+@keyframes float3dOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(16px, -18px, 0) scale(1.04);
+  }
+}
+
+.animate-float-orb {
+  animation: float3dOrb 14s ease-in-out infinite;
+}
+
+@keyframes scanShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.shimmer-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(249, 148, 110, 0.2), transparent);
+  animation: scanShimmer 2.4s infinite ease-in-out;
+}
+
+@keyframes attentionPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(249, 148, 110, 0.32);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(249, 148, 110, 0);
+  }
+}
+
+.pulse-coral {
+  animation: attentionPulse 2s infinite ease-in-out;
+}
+
+@keyframes breatheGlow {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(249, 148, 110, 0.45);
+    opacity: 0.9;
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(249, 148, 110, 0.8);
+    opacity: 1;
+  }
+}
+
+.current-time-glow {
+  animation: breatheGlow 2.6s ease-in-out infinite;
+}
+
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: center;
+  animation: eqPulse 900ms ease-in-out infinite;
+}
+.eq-bar:nth-child(2) { animation-delay: 150ms; }
+.eq-bar:nth-child(3) { animation-delay: 300ms; }
+.eq-bar:nth-child(4) { animation-delay: 450ms; }
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+input[type="range"].capacity-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  background: #282727;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].capacity-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f9946e;
+  cursor: pointer;
+  border: 2px solid #131313;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].capacity-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stagger,
+  .animate-float-orb,
+  .pulse-coral,
+  .current-time-glow,
+  .eq-bar,
+  .shimmer-line::after,
+  .animate-drawer-in {
+    animation: none !important;
+    transform: none !important;
+  }
+}
